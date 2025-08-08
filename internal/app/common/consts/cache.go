@@ -1,6 +1,6 @@
 /*
-* @desc:缓存相关
-* @company:云南奇讯科技有限公司
+* @desc:Cache related
+* @company:Yunnan Qixun Technology Co., Ltd
 * @Author: yixiaohu
 * @Date:   2022/3/9 11:25
  */
@@ -8,18 +8,18 @@
 package consts
 
 const (
-	// CachePrefix 应用缓存数据前缀
+	// CachePrefix Application cache data prefix
 	CachePrefix = "APP:"
 
 	CacheModelMem   = "memory"
 	CacheModelRedis = "redis"
 	CacheModelDist  = "dist"
 
-	// CacheSysDict 字典缓存菜单KEY
+	// CacheSysDict Dictionary cache menuKEY
 	CacheSysDict = CachePrefix + "sysDict"
 
-	// CacheSysDictTag 字典缓存标签
+	// CacheSysDictTag Dictionary cache tag
 	CacheSysDictTag = CachePrefix + "sysDictTag"
-	// CacheSysConfigTag 系统参数配置
+	// CacheSysConfigTag System parameter configuration
 	CacheSysConfigTag = CachePrefix + "sysConfigTag"
 )

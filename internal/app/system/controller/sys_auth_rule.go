@@ -1,6 +1,6 @@
 /*
-* @desc:菜单
-* @company:云南奇讯科技有限公司
+* @desc:Menu
+* @company:Yunnan Qixun Technology Co., Ltd
 * @Author: yixiaohu
 * @Date:   2022/3/16 10:36
  */
@@ -43,9 +43,9 @@ func (c *menuController) Add(ctx context.Context, req *system.RuleAddReq) (res *
 	return
 }
 
-// GetAddParams 获取菜单添加及编辑相关参数
+// GetAddParams Gets parameters related to menu addition and editing
 func (c *menuController) GetAddParams(ctx context.Context, req *system.RuleGetParamsReq) (res *system.RuleGetParamsRes, err error) {
-	// 获取角色列表
+	// Get the role list
 	res = new(system.RuleGetParamsRes)
 	res.Roles, err = service.SysRole().GetRoleList(ctx)
 	if err != nil {
@@ -55,7 +55,7 @@ func (c *menuController) GetAddParams(ctx context.Context, req *system.RuleGetPa
 	return
 }
 
-// Get 获取菜单信息
+// Get menu information
 func (c *menuController) Get(ctx context.Context, req *system.RuleInfoReq) (res *system.RuleInfoRes, err error) {
 	res = new(system.RuleInfoRes)
 	res.Rule, err = service.SysAuthRule().Get(ctx, req.Id)
@@ -66,13 +66,13 @@ func (c *menuController) Get(ctx context.Context, req *system.RuleInfoReq) (res 
 	return
 }
 
-// Update 菜单修改
+// Update menu modification
 func (c *menuController) Update(ctx context.Context, req *system.RuleUpdateReq) (res *system.RuleUpdateRes, err error) {
 	err = service.SysAuthRule().Update(ctx, req)
 	return
 }
 
-// Delete 删除菜单
+// Delete delete menu
 func (c *menuController) Delete(ctx context.Context, req *system.RuleDeleteReq) (res *system.RuleDeleteRes, err error) {
 	err = service.SysAuthRule().DeleteMenuByIds(ctx, req.Ids)
 	return

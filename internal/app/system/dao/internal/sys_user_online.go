@@ -21,13 +21,13 @@ type SysUserOnlineDao struct {
 // SysUserOnlineColumns defines and stores column names for table sys_user_online.
 type SysUserOnlineColumns struct {
 	Id         string //
-	Uuid       string // 用户标识
-	Token      string // 用户token
-	CreateTime string // 登录时间
-	UserName   string // 用户名
-	Ip         string // 登录ip
-	Explorer   string // 浏览器
-	Os         string // 操作系统
+	Uuid       string // User ID
+	Token      string // User token
+	CreateTime string // Login time
+	UserName   string // User name
+	Ip         string // Login IP address
+	Explorer   string // Browser
+	Os         string // Operating system
 }
 
 // sysUserOnlineColumns holds the columns for table sys_user_online.

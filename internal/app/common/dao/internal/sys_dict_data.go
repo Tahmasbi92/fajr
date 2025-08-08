@@ -19,20 +19,20 @@ type SysDictDataDao struct {
 
 // SysDictDataColumns defines and stores column names for table sys_dict_data.
 type SysDictDataColumns struct {
-	DictCode  string // 字典编码
-	DictSort  string // 字典排序
-	DictLabel string // 字典标签
-	DictValue string // 字典键值
-	DictType  string // 字典类型
-	CssClass  string // 样式属性（其他样式扩展）
-	ListClass string // 表格回显样式
-	IsDefault string // 是否默认（1是 0否）
-	Status    string // 状态（0正常 1停用）
-	CreateBy  string // 创建者
-	UpdateBy  string // 更新者
-	Remark    string // 备注
-	CreatedAt string // 创建时间
-	UpdatedAt string // 修改时间
+	DictCode  string // dictionary code
+	DictSort  string // dictionary sorting
+	DictLabel string // dictionary label
+	DictValue string // dictionary key
+	DictType  string // dictionary type
+	CssClass  string // style attributes (other style extensions)
+	ListClass string // table echo style
+	IsDefault string // default (1yes 0no)
+	Status    string // status (0normal, 1disabled)
+	CreateBy  string // created by
+	UpdateBy  string // updated by
+	Remark    string // remarks
+	CreatedAt string // creation time
+	UpdatedAt string // modification time
 }
 
 // sysDictDataColumns holds the columns for table sys_dict_data.

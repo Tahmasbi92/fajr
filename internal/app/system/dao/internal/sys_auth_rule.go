@@ -20,27 +20,27 @@ type SysAuthRuleDao struct {
 // SysAuthRuleColumns defines and stores column names for table sys_auth_rule.
 type SysAuthRuleColumns struct {
 	Id         string //
-	Pid        string // 父ID
-	Name       string // 规则名称
-	Title      string // 规则名称
-	Icon       string // 图标
-	Condition  string // 条件
-	Remark     string // 备注
-	MenuType   string // 类型 0目录 1菜单 2按钮
-	Weigh      string // 权重
-	IsHide     string // 显示状态
-	Path       string // 路由地址
-	Component  string // 组件路径
-	IsLink     string // 是否外链 1是 0否
-	ModuleType string // 所属模块
-	ModelId    string // 模型ID
-	IsIframe   string // 是否内嵌iframe
-	IsCached   string // 是否缓存
-	Redirect   string // 路由重定向地址
-	IsAffix    string // 是否固定
-	LinkUrl    string // 链接地址
-	CreatedAt  string // 创建日期
-	UpdatedAt  string // 修改日期
+	Pid        string // ParentID
+	Name       string // Rule name
+	Title      string // Rule name
+	Icon       string // Icon
+	Condition  string // Condition
+	Remark     string // Remark
+	MenuType   string // Type 0Menu 1Menu 2Button
+	Weigh      string // Weight
+	IsHide     string // Visibility
+	Path       string // Route address
+	Component  string // Component path
+	IsLink     string // External link 1Yes 0No
+	ModuleType string // Module
+	ModelId    string // ModelID
+	IsIframe   string // Inlineiframe
+	IsCached   string // Cache
+	Redirect   string // Route redirect address
+	IsAffix    string // Fixed
+	LinkUrl    string // Link address
+	CreatedAt  string // Creation date
+	UpdatedAt  string // Modification date
 }
 
 // sysAuthRuleColumns holds the columns for table sys_auth_rule.

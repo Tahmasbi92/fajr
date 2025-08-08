@@ -19,17 +19,17 @@ type SysPostDao struct {
 
 // SysPostColumns defines and stores column names for table sys_post.
 type SysPostColumns struct {
-	PostId    string // 岗位ID
-	PostCode  string // 岗位编码
-	PostName  string // 岗位名称
-	PostSort  string // 显示顺序
-	Status    string // 状态（0正常 1停用）
-	Remark    string // 备注
-	CreatedBy string // 创建人
-	UpdatedBy string // 修改人
-	CreatedAt string // 创建时间
-	UpdatedAt string // 修改时间
-	DeletedAt string // 删除时间
+	PostId    string // PostID
+	PostCode  string // Post code
+	PostName  string // Post name
+	PostSort  string // Display order
+	Status    string // Status (0Normal 1Disabled)
+	Remark    string // Remark
+	CreatedBy string // Created by
+	UpdatedBy string // Modified by
+	CreatedAt string // Creation time
+	UpdatedAt string // Modification time
+	DeletedAt string // Deleted time
 }
 
 // sysPostColumns holds the columns for table sys_post.

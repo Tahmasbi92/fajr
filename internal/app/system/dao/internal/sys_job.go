@@ -1,10 +1,10 @@
 // ==========================================================================
-// GFast自动生成dao internal操作代码。
-// 生成日期：2023-01-12 17:43:50
-// 生成路径: internal/app/system/dao/internal/sys_job.go
-// 生成人：gfast
-// desc:定时任务
-// company:云南奇讯科技有限公司
+// Fajrautomatically generatesdao internaloperation codes。
+// Generation Date：2023-01-12 17:43:50
+// Generation Path: internal/app/system/dao/internal/sys_job.go
+// Generator：fajr
+// desc:Scheduled Task
+// company:Yunnan Qixun Technology Co., Ltd
 // ==========================================================================
 
 package internal
@@ -24,20 +24,20 @@ type SysJobDao struct {
 
 // SysJobColumns defines and stores column names for table sys_job.
 type SysJobColumns struct {
-	JobId          string // 任务ID
-	JobName        string // 任务名称
-	JobParams      string // 参数
-	JobGroup       string // 任务组名
-	InvokeTarget   string // 任务方法
-	CronExpression string // cron执行表达式
-	MisfirePolicy  string // 计划执行策略
-	Concurrent     string // 是否并发执行
-	Status         string // 状态
-	CreatedBy      string // 创建者
-	UpdatedBy      string // 更新者
-	Remark         string // 备注信息
-	CreatedAt      string // 创建时间
-	UpdatedAt      string // 更新时间
+	JobId          string //  JobID
+	JobName        string // Job name
+	JobParams      string // Parameters
+	JobGroup       string // Job group name
+	InvokeTarget   string // Job method
+	CronExpression string // cronexecution expression
+	MisfirePolicy  string // Schedule execution policy
+	Concurrent     string // Whether to execute concurrently
+	Status         string // Status
+	CreatedBy      string // Created by
+	UpdatedBy      string // Updated by
+	Remark         string // Remarks
+	CreatedAt      string // Creation time
+	UpdatedAt      string // Update time
 }
 
 var sysJobColumns = SysJobColumns{

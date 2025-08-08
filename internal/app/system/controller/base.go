@@ -1,6 +1,6 @@
 /*
 * @desc:system base controller
-* @company:云南奇讯科技有限公司
+* @company:Yunnan Qixun Technology Co., Ltd
 * @Author: yixiaohu
 * @Date:   2022/3/4 18:12
  */
@@ -16,7 +16,7 @@ type BaseController struct {
 	commonController.BaseController
 }
 
-// Init 自动执行的初始化方法
+// Init Automatically executed initialization method
 func (c *BaseController) Init(r *ghttp.Request) {
 	c.BaseController.Init(r)
 }

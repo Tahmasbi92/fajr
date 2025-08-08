@@ -1,6 +1,6 @@
 /*
-* @desc:系统后台操作日志
-* @company:云南奇讯科技有限公司
+* @desc:System backend operation log
+* @company:Yunnan Qixun Technology Co., Ltd
 * @Author: yixiaohu<yxh669@qq.com>
 * @Date:   2022/9/21 16:10
  */
@@ -19,13 +19,13 @@ type operateLogController struct {
 	BaseController
 }
 
-// List 列表
+// List list
 func (c *operateLogController) List(ctx context.Context, req *system.SysOperLogSearchReq) (res *system.SysOperLogSearchRes, err error) {
 	res, err = service.OperateLog().List(ctx, req)
 	return
 }
 
-// Get 获取操作日志
+// Get the operation log
 func (c *operateLogController) Get(ctx context.Context, req *system.SysOperLogGetReq) (res *system.SysOperLogGetRes, err error) {
 	res = new(system.SysOperLogGetRes)
 	res.SysOperLogInfoRes, err = service.OperateLog().GetByOperId(ctx, req.OperId)

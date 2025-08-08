@@ -19,16 +19,16 @@ type SysLoginLogDao struct {
 
 // SysLoginLogColumns defines and stores column names for table sys_login_log.
 type SysLoginLogColumns struct {
-	InfoId        string // 访问ID
-	LoginName     string // 登录账号
-	Ipaddr        string // 登录IP地址
-	LoginLocation string // 登录地点
-	Browser       string // 浏览器类型
-	Os            string // 操作系统
-	Status        string // 登录状态（0成功 1失败）
-	Msg           string // 提示消息
-	LoginTime     string // 登录时间
-	Module        string // 登录模块
+	InfoId        string // AccessID
+	LoginName     string // Login account
+	Ipaddr        string // Login IP address
+	LoginLocation string // Login location
+	Browser       string // Browser type
+	Os            string // Operating system
+	Status        string // Login status (0Success 1Failure)
+	Msg           string // Message message
+	LoginTime     string // Login time
+	Module        string // Login module
 }
 
 // sysLoginLogColumns holds the columns for table sys_login_log.

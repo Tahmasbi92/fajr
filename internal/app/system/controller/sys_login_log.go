@@ -1,6 +1,6 @@
 /*
-* @desc:登录日志管理
-* @company:云南奇讯科技有限公司
+* @desc:Login Log Management
+* @company:Yunnan Qixun Technology Co., Ltd
 * @Author: yixiaohu
 * @Date:   2022/4/24 22:14
  */

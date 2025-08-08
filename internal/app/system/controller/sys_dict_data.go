@@ -1,6 +1,6 @@
 /*
-* @desc:字典数据管理
-* @company:云南奇讯科技有限公司
+* @desc:Dictionary Data Management
+* @company:Yunnan Qixun Technology Co., Ltd
 * @Author: yixiaohu<yxh669@qq.com>
 * @Date:   2022/3/18 11:57
  */
@@ -19,31 +19,31 @@ var DictData = dictDataController{}
 type dictDataController struct {
 }
 
-// GetDictData 获取字典数据
+// GetDictData Get dictionary data
 func (c *dictDataController) GetDictData(ctx context.Context, req *system.GetDictReq) (res *system.GetDictRes, err error) {
 	res, err = commonService.SysDictData().GetDictWithDataByType(ctx, req.DictType, req.DefaultValue)
 	return
 }
 
-// List 获取字典数据列表
+// List gets the dictionary data list
 func (c *dictDataController) List(ctx context.Context, req *system.DictDataSearchReq) (res *system.DictDataSearchRes, err error) {
 	res, err = commonService.SysDictData().List(ctx, req)
 	return
 }
 
-// Add 添加字典数据
+// Add adds dictionary data
 func (c *dictDataController) Add(ctx context.Context, req *system.DictDataAddReq) (res *system.DictDataAddRes, err error) {
 	err = commonService.SysDictData().Add(ctx, req, service.Context().GetUserId(ctx))
 	return
 }
 
-// Get 获取对应的字典数据
+// Get gets the corresponding dictionary data
 func (c *dictDataController) Get(ctx context.Context, req *system.DictDataGetReq) (res *system.DictDataGetRes, err error) {
 	res, err = commonService.SysDictData().Get(ctx, req.DictCode)
 	return
 }
 
-// Edit 修改字典数据
+// Edit to modify dictionary data
 func (c *dictDataController) Edit(ctx context.Context, req *system.DictDataEditReq) (res *system.DictDataEditRes, err error) {
 	err = commonService.SysDictData().Edit(ctx, req, service.Context().GetUserId(ctx))
 	return

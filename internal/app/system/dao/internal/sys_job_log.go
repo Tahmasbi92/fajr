@@ -20,10 +20,10 @@ type SysJobLogDao struct {
 
 // SysJobLogColumns defines and stores column names for table sys_job_log.
 type SysJobLogColumns struct {
-	Id         string // 主键
-	TargetName string // 方法名
-	CreatedAt  string // 执行日期
-	Result     string // 执行结果
+	Id         string // Primary key
+	TargetName string // Method name
+	CreatedAt  string // Execution date
+	Result     string // Execution result
 }
 
 // sysJobLogColumns holds the columns for table sys_job_log.

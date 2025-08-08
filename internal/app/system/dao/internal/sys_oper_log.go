@@ -20,20 +20,20 @@ type SysOperLogDao struct {
 
 // SysOperLogColumns defines and stores column names for table sys_oper_log.
 type SysOperLogColumns struct {
-	OperId        string // 日志主键
-	Title         string // 模块标题
-	BusinessType  string // 业务类型（0其它 1新增 2修改 3删除）
-	Method        string // 方法名称
-	RequestMethod string // 请求方式
-	OperatorType  string // 操作类别（0其它 1后台用户 2手机端用户）
-	OperName      string // 操作人员
-	DeptName      string // 部门名称
-	OperUrl       string // 请求URL
-	OperIp        string // 主机地址
-	OperLocation  string // 操作地点
-	OperParam     string // 请求参数
-	ErrorMsg      string // 错误消息
-	OperTime      string // 操作时间
+	OperId        string // Log primary key
+	Title         string // Module title
+	BusinessType  string // Business type (0Other 1Add 2Modify 3Delete)
+	Method        string // Method name
+	RequestMethod string // Request method
+	OperatorType  string //  Operation type (0Other 1Backend user 2Mobile user)
+	OperName      string // Operator
+	DeptName      string // Department name
+	OperUrl       string // RequestURL
+	OperIp        string // Host address
+	OperLocation  string // Operation location
+	OperParam     string // Request parameters
+	ErrorMsg      string // Error message
+	OperTime      string // Operation time
 }
 
 // sysOperLogColumns holds the columns for table sys_oper_log.

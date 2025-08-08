@@ -20,46 +20,46 @@ type ToolsGenTableColumnDao struct {
 
 // ToolsGenTableColumnColumns defines and stores column names for table tools_gen_table_column.
 type ToolsGenTableColumnColumns struct {
-	ColumnId              string // 编号
-	TableId               string // 归属表编号
-	ColumnName            string // 列名称
-	ColumnComment         string // 列描述
-	ColumnType            string // 列类型
-	GoType                string // Go类型
-	TsType                string // TS类型
-	GoField               string // Go字段名
-	HtmlField             string // html字段名
-	IsPk                  string // 是否主键（1是）
-	IsIncrement           string // 是否自增（1是）
-	IsRequired            string // 是否必填（1是）
-	IsInsert              string // 是否为插入字段（1是）
-	IsEdit                string // 是否编辑字段（1是）
-	IsList                string // 是否列表字段（1是）
-	IsDetail              string // 是否详情字段
-	IsQuery               string // 是否查询字段（1是）
-	SortOrderEdit         string // 插入编辑显示顺序
-	SortOrderList         string // 列表显示顺序
-	SortOrderDetail       string // 详情显示顺序
-	SortOrderQuery        string // 查询显示顺序
-	QueryType             string // 查询方式（等于、不等于、大于、小于、范围）
-	HtmlType              string // 显示类型（文本框、文本域、下拉框、复选框、单选框、日期控件）
-	DictType              string // 字典类型
-	LinkTableName         string // 关联表名
-	LinkTableClass        string // 关联表类名
-	LinkTableModuleName   string // 关联表模块名
-	LinkTableBusinessName string // 关联表业务名
-	LinkTablePackage      string // 关联表包名
-	LinkLabelId           string // 关联表键名
-	LinkLabelName         string // 关联表字段值
-	ColSpan               string // 详情页占列数
-	RowSpan               string // 详情页占行数
-	IsRowStart            string // 详情页为行首
-	MinWidth              string // 表格最小宽度
-	IsFixed               string // 是否表格列左固定
-	IsOverflowTooltip     string // 是否过长自动隐藏
-	IsCascade             string // 是否级联查询
-	ParentColumnName      string // 上级字段名
-	CascadeColumnName     string // 级联查询字段
+	ColumnId              string // ID
+	TableId               string // Table ID
+	ColumnName            string // Column name
+	ColumnComment         string // Column description
+	ColumnType            string // Column type
+	GoType                string // Gotype
+	TsType                string // TStype
+	GoField               string // Gofield name
+	HtmlField             string // html field name
+	IsPk                  string // Primary key (1 yes)
+	IsIncrement           string // Auto-increment (1 yes)
+	IsRequired            string //Required (1 yes)
+	IsInsert              string // Insert field (1 yes)
+	IsEdit                string // Edit field (1 yes)
+	IsList                string // List field (1 yes)
+	IsDetail              string // Detail field (1 yes)
+	IsQuery               string // Query field (1 yes)
+	SortOrderEdit         string // Edit display order
+	SortOrderList         string // List display order
+	SortOrderDetail       string // Detail display order
+	SortOrderQuery        string // Query display order
+	QueryType             string // Query method (equal to, not equal to, greater than, less than, range)
+	HtmlType              string //  Display type (text box, text field, drop-down box, checkbox, radio button, date control)
+	DictType              string // Dictionary type
+	LinkTableName         string // Related table name
+	LinkTableClass        string // Related table class name
+	LinkTableModuleName   string // Related table module name
+	LinkTableBusinessName string // Related table business name
+	LinkTablePackage      string // Related table package name
+	LinkLabelId           string // Related table key name
+	LinkLabelName         string // Related table field value
+	ColSpan               string // Number of columns occupied by the detail page
+	RowSpan               string // Number of rows occupied by the detail page
+	IsRowStart            string // The detail page is the first row
+	MinWidth              string // Minimum width of the table
+	IsFixed               string // Whether the table column is fixed on the left
+	IsOverflowTooltip     string // Whether to automatically hide if it is too long
+	IsCascade             string // Whether to cascade the query
+	ParentColumnName      string // Parent column name
+	CascadeColumnName     string // Cascading query fields
 }
 
 // toolsGenTableColumnColumns holds the columns for table tools_gen_table_column.

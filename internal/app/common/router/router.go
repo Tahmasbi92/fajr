@@ -1,6 +1,6 @@
 /*
-* @desc:后台路由
-* @company:云南奇讯科技有限公司
+* @desc:Backend Routing
+* @company:Yunnan Qixun Technology Co., Ltd
 * @Author: yixiaohu
 * @Date:   2022/2/18 17:34
  */

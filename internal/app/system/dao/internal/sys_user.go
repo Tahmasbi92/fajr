@@ -20,26 +20,26 @@ type SysUserDao struct {
 // SysUserColumns defines and stores column names for table sys_user.
 type SysUserColumns struct {
 	Id            string //
-	UserName      string // 用户名
-	Mobile        string // 中国手机不带国家代码，国际手机号格式为：国家代码-手机号
-	UserNickname  string // 用户昵称
-	Birthday      string // 生日
-	UserPassword  string // 登录密码;cmf_password加密
-	UserSalt      string // 加密盐
-	UserStatus    string // 用户状态;0:禁用,1:正常,2:未验证
-	UserEmail     string // 用户登录邮箱
-	Sex           string // 性别;0:保密,1:男,2:女
-	Avatar        string // 用户头像
-	DeptId        string // 部门id
-	Remark        string // 备注
-	IsAdmin       string // 是否后台管理员 1 是  0   否
-	Address       string // 联系地址
-	Describe      string // 描述信息
-	LastLoginIp   string // 最后登录ip
-	LastLoginTime string // 最后登录时间
-	CreatedAt     string // 创建时间
-	UpdatedAt     string // 更新时间
-	DeletedAt     string // 删除时间
+	UserName      string // Username
+	Mobile        string // Chinese mobile phone numbers do not have a country code. International mobile phone numbers are formatted as: country code - mobile number
+	UserNickname  string // User nickname
+	Birthday      string // Birthday
+	UserPassword  string // Login password; encrypted using cmf_password
+	UserSalt      string // Encryption salt
+	UserStatus    string // User status; 0: Disabled, 1: Normal, 2: Unverified
+	UserEmail     string // User login email
+	Sex           string // Gender; 0: Confidential, 1: Male, 2: Female
+	Avatar        string // User avatar
+	DeptId        string // Department id
+	Remark        string // Remark
+	IsAdmin       string // Is the user an administrator? 1 (Yes) 0 (No)
+	Address       string // Contact address
+	Describe      string // Description
+	LastLoginIp   string // Last login IP address
+	LastLoginTime string // Last login time
+	CreatedAt     string // Creation time
+	UpdatedAt     string // Update time
+	DeletedAt     string // Delete time
 }
 
 // sysUserColumns holds the columns for table sys_user.

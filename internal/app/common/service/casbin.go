@@ -23,7 +23,7 @@ var (
 	enErr error
 )
 
-// CasbinEnforcer 获取adapter单例对象
+// CasbinEnforcer obtains the adapter singleton object
 func CasbinEnforcer(ctx context.Context) (enforcer *casbin.SyncedEnforcer, err error) {
 	ac := newAdapter(ctx)
 	enforcer = ac.Enforcer
@@ -31,7 +31,7 @@ func CasbinEnforcer(ctx context.Context) (enforcer *casbin.SyncedEnforcer, err e
 	return
 }
 
-// 初始化adapter操作
+// Initialize adapter operations
 func newAdapter(ctx context.Context) (a *adapterCasbin) {
 	a = new(adapterCasbin)
 	a.ctx = ctx

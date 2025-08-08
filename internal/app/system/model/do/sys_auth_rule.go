@@ -13,25 +13,25 @@ import (
 type SysAuthRule struct {
 	g.Meta     `orm:"table:sys_auth_rule, do:true"`
 	Id         interface{} //
-	Pid        interface{} // 父ID
-	Name       interface{} // 规则名称
-	Title      interface{} // 规则名称
-	Icon       interface{} // 图标
-	Condition  interface{} // 条件
-	Remark     interface{} // 备注
-	MenuType   interface{} // 类型 0目录 1菜单 2按钮
-	Weigh      interface{} // 权重
-	IsHide     interface{} // 显示状态
-	Path       interface{} // 路由地址
-	Component  interface{} // 组件路径
-	IsLink     interface{} // 是否外链 1是 0否
-	ModuleType interface{} // 所属模块
-	ModelId    interface{} // 模型ID
-	IsIframe   interface{} // 是否内嵌iframe
-	IsCached   interface{} // 是否缓存
-	Redirect   interface{} // 路由重定向地址
-	IsAffix    interface{} // 是否固定
-	LinkUrl    interface{} // 链接地址
-	CreatedAt  *gtime.Time // 创建日期
-	UpdatedAt  *gtime.Time // 修改日期
+	Pid        interface{} // Parent ID
+	Name       interface{} // Rule name
+	Title      interface{} // Rule name
+	Icon       interface{} // Icon
+	Condition  interface{} // Condition
+	Remark     interface{} // Remark
+	MenuType   interface{} // Type 0Directory 1Menu 2Button
+	Weigh      interface{} // Weight
+	IsHide     interface{} // Display status
+	Path       interface{} // Route address
+	Component  interface{} // Component path
+	IsLink     interface{} // External link 1Yes 0No
+	ModuleType interface{} // Module
+	ModelId    interface{} // Model ID
+	IsIframe   interface{} // Embed iframe (IsIframe)
+	IsCached   interface{} // Cache (IsIframe)
+	Redirect   interface{} // Route redirect address
+	IsAffix    interface{} // Fixed (IsAffix)
+	LinkUrl    interface{} // Link URL
+	CreatedAt  *gtime.Time // Creation Date
+	UpdatedAt  *gtime.Time // Modification Date
 }

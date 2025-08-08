@@ -1,6 +1,6 @@
 /*
-* @desc:登录
-* @company:云南奇讯科技有限公司
+* @desc:Login
+* @company:Yunnan Qixun Technology Co., Ltd
 * @Author: yixiaohu
 * @Date:   2022/4/27 21:52
  */
@@ -37,11 +37,11 @@ func (c *loginController) Login(ctx context.Context, req *system.UserLoginReq) (
 		permissions []string
 		menuList    []*model.UserMenus
 	)
-	//判断验证码是否正确
+	//Determine whether the verification code is correct 
 	debug := gmode.IsDevelop()
 	if !debug {
 		if !commonService.Captcha().VerifyString(req.VerifyKey, req.VerifyCode) {
-			err = gerror.New("验证码输入错误")
+			err = gerror.New("Verification code input error")
 			return
 		}
 	}
@@ -49,14 +49,14 @@ func (c *loginController) Login(ctx context.Context, req *system.UserLoginReq) (
 	userAgent := libUtils.GetUserAgent(ctx)
 	user, err = service.SysUser().GetAdminUserByUsernamePassword(ctx, req)
 	if err != nil {
-		// 保存登录失败的日志信息
+		// Save the log information of login failure 
 		service.SysLoginLog().Invoke(gctx.New(), &model.LoginLogParams{
 			Status:    0,
 			Username:  req.Username,
 			Ip:        ip,
 			UserAgent: userAgent,
 			Msg:       err.Error(),
-			Module:    "系统后台",
+			Module:    "System Backend",
 		})
 		return
 	}
@@ -64,14 +64,14 @@ func (c *loginController) Login(ctx context.Context, req *system.UserLoginReq) (
 	if err != nil {
 		return
 	}
-	// 报存登录成功的日志信息
+	// Report log information of successful login 
 	service.SysLoginLog().Invoke(gctx.New(), &model.LoginLogParams{
 		Status:    1,
 		Username:  req.Username,
 		Ip:        ip,
 		UserAgent: userAgent,
-		Msg:       "登录成功",
-		Module:    "系统后台",
+		Msg:       "Login successful",
+		Module:    "System Backend",
 	})
 	key := gconv.String(user.Id) + "-" + gmd5.MustEncryptString(user.UserName) + gmd5.MustEncryptString(user.UserPassword)
 	if g.Cfg().MustGet(ctx, "gfToken.multiLogin").Bool() {
@@ -81,10 +81,10 @@ func (c *loginController) Login(ctx context.Context, req *system.UserLoginReq) (
 	token, err = service.GfToken().GenerateToken(ctx, key, user)
 	if err != nil {
 		g.Log().Error(ctx, err)
-		err = gerror.New("登录失败，后端服务出现错误")
+		err = gerror.New("Login failed，backend service error occurred")
 		return
 	}
-	//获取用户菜单数据
+	//Get user menu data
 	menuList, permissions, err = service.SysUser().GetAdminRules(ctx, user.Id)
 	if err != nil {
 		return
@@ -95,7 +95,7 @@ func (c *loginController) Login(ctx context.Context, req *system.UserLoginReq) (
 		MenuList:    menuList,
 		Permissions: permissions,
 	}
-	//用户在线状态保存
+	//Save user online status
 	service.SysUserOnline().Invoke(gctx.New(), &model.SysUserOnlineParams{
 		UserAgent: userAgent,
 		Uuid:      gmd5.MustEncrypt(token),
@@ -106,7 +106,7 @@ func (c *loginController) Login(ctx context.Context, req *system.UserLoginReq) (
 	return
 }
 
-// LoginOut 退出登录
+// LoginOut Log out
 func (c *loginController) LoginOut(ctx context.Context, req *system.UserLoginOutReq) (res *system.UserLoginOutRes, err error) {
 	err = service.GfToken().RemoveToken(ctx, service.GfToken().GetRequestToken(g.RequestFromCtx(ctx)))
 	return

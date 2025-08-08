@@ -19,8 +19,8 @@ type SysUserPostDao struct {
 
 // SysUserPostColumns defines and stores column names for table sys_user_post.
 type SysUserPostColumns struct {
-	UserId string // 用户ID
-	PostId string // 岗位ID
+	UserId string // UserID
+	PostId string // PostID
 }
 
 // sysUserPostColumns holds the columns for table sys_user_post.

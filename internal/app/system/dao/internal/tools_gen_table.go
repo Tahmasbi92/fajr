@@ -20,24 +20,24 @@ type ToolsGenTableDao struct {
 
 // ToolsGenTableColumns defines and stores column names for table tools_gen_table.
 type ToolsGenTableColumns struct {
-	TableId        string // 编号
-	TableName      string // 表名称
-	TableComment   string // 表描述
-	ClassName      string // 实体类名称
-	TplCategory    string // 使用的模板（crud单表操作 tree树表操作）
-	PackageName    string // 生成包路径
-	ModuleName     string // 生成模块名
-	BusinessName   string // 生成业务名
-	FunctionName   string // 生成功能名
-	FunctionAuthor string // 生成功能作者
-	Options        string // 其它生成选项
-	CreateTime     string // 创建时间
-	UpdateTime     string // 更新时间
-	Remark         string // 备注
-	Overwrite      string // 是否覆盖原有文件
-	SortColumn     string // 排序字段名
-	SortType       string // 排序方式 (asc顺序 desc倒序)
-	ShowDetail     string // 是否有查看详情功能
+	TableId        string // table ID
+	TableName      string // table name
+	TableComment   string // table description
+	ClassName      string // entity class name
+	TplCategory    string // template to use (CRUD single-table operation, tree-table operation)
+	PackageName    string // generated package path
+	ModuleName     string // generated module name
+	BusinessName   string // generated business name
+	FunctionName   string // generated function name
+	FunctionAuthor string // generated function author
+	Options        string // other generation options
+	CreateTime     string // creation time
+	UpdateTime     string // update time
+	Remark         string // remarks
+	Overwrite      string // whether to overwrite the original file
+	SortColumn     string // sort column name
+	SortType       string // sorting method (asc, desc)
+	ShowDetail     string // whether to view details
 }
 
 // toolsGenTableColumns holds the columns for table tools_gen_table.

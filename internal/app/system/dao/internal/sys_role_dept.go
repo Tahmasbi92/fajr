@@ -20,8 +20,8 @@ type SysRoleDeptDao struct {
 
 // SysRoleDeptColumns defines and stores column names for table sys_role_dept.
 type SysRoleDeptColumns struct {
-	RoleId string // 角色ID
-	DeptId string // 部门ID
+	RoleId string // RoleID
+	DeptId string // DepartmentID
 }
 
 // sysRoleDeptColumns holds the columns for table sys_role_dept.

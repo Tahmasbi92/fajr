@@ -16,7 +16,7 @@ type userController struct {
 	BaseController
 }
 
-// GetUserMenus 获取用户菜单及按钮权限
+// GetUserMenus gets user menu and button permissions
 func (c *userController) GetUserMenus(ctx context.Context, req *system.UserMenusReq) (res *system.UserMenusRes, err error) {
 	var (
 		permissions []string
@@ -31,7 +31,7 @@ func (c *userController) GetUserMenus(ctx context.Context, req *system.UserMenus
 	return
 }
 
-// List 用户列表
+// List user list
 func (c *userController) List(ctx context.Context, req *system.UserSearchReq) (res *system.UserSearchRes, err error) {
 	var (
 		total    interface{}
@@ -47,7 +47,7 @@ func (c *userController) List(ctx context.Context, req *system.UserSearchReq) (r
 	return
 }
 
-// GetParams 获取用户维护相关参数
+// GetParams gets user maintenance related parameters
 func (c *userController) GetParams(ctx context.Context, req *system.UserGetParamsReq) (res *system.UserGetParamsRes, err error) {
 	res = new(system.UserGetParamsRes)
 	res.RoleList, err = service.SysRole().GetRoleList(ctx)
@@ -58,43 +58,43 @@ func (c *userController) GetParams(ctx context.Context, req *system.UserGetParam
 	return
 }
 
-// Add 添加用户
+// Add add user
 func (c *userController) Add(ctx context.Context, req *system.UserAddReq) (res *system.UserAddRes, err error) {
 	err = service.SysUser().Add(ctx, req)
 	return
 }
 
-// GetEditUser 获取修改用户信息
+// GetEditUser gets modified user information
 func (c *userController) GetEditUser(ctx context.Context, req *system.UserGetEditReq) (res *system.UserGetEditRes, err error) {
 	res, err = service.SysUser().GetEditUser(ctx, req.Id)
 	return
 }
 
-// Edit 修改用户
+// Edit to modify the user
 func (c *userController) Edit(ctx context.Context, req *system.UserEditReq) (res *system.UserEditRes, err error) {
 	err = service.SysUser().Edit(ctx, req)
 	return
 }
 
-// ResetPwd 重置密码
+// ResetPwd reset password
 func (c *userController) ResetPwd(ctx context.Context, req *system.UserResetPwdReq) (res *system.UserResetPwdRes, err error) {
 	err = service.SysUser().ResetUserPwd(ctx, req)
 	return
 }
 
-// SetStatus 修改用户状态
+// SetStatus modifies user status
 func (c *userController) SetStatus(ctx context.Context, req *system.UserStatusReq) (res *system.UserStatusRes, err error) {
 	err = service.SysUser().ChangeUserStatus(ctx, req)
 	return
 }
 
-// Delete 删除用户
+// Delete delete user
 func (c *userController) Delete(ctx context.Context, req *system.UserDeleteReq) (res *system.UserDeleteRes, err error) {
 	err = service.SysUser().Delete(ctx, req.Ids)
 	return
 }
 
-// GetUsers 通过用户id批量获取用户信息
+// GetUsers Retrieve user information in batches by user ID
 func (c *userController) GetUsers(ctx context.Context, req *system.UserGetByIdsReq) (res *system.UserGetByIdsRes, err error) {
 	res = new(system.UserGetByIdsRes)
 	res.List, err = service.SysUser().GetUsers(ctx, req.Ids)

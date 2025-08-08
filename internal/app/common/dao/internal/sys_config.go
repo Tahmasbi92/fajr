@@ -19,16 +19,16 @@ type SysConfigDao struct {
 
 // SysConfigColumns defines and stores column names for table sys_config.
 type SysConfigColumns struct {
-	ConfigId    string // 参数主键
-	ConfigName  string // 参数名称
-	ConfigKey   string // 参数键名
-	ConfigValue string // 参数键值
-	ConfigType  string // 系统内置（Y是 N否）
-	CreateBy    string // 创建者
-	UpdateBy    string // 更新者
-	Remark      string // 备注
-	CreatedAt   string // 创建时间
-	UpdatedAt   string // 修改时间
+	ConfigId    string // Parameter primary key
+	ConfigName  string // Parameter name
+	ConfigKey   string // Parameter key name
+	ConfigValue string // Parameter key value
+	ConfigType  string // System built-in (Yyes, Nno)
+	CreateBy    string // Created by
+	UpdateBy    string // Updated by
+	Remark      string // Remark
+	CreatedAt   string // Creation time
+	UpdatedAt   string // Modification time
 }
 
 // sysConfigColumns holds the columns for table sys_config.

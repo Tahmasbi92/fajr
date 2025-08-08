@@ -19,15 +19,15 @@ type SysDictTypeDao struct {
 
 // SysDictTypeColumns defines and stores column names for table sys_dict_type.
 type SysDictTypeColumns struct {
-	DictId    string // 字典主键
-	DictName  string // 字典名称
-	DictType  string // 字典类型
-	Status    string // 状态（0正常 1停用）
-	CreateBy  string // 创建者
-	UpdateBy  string // 更新者
-	Remark    string // 备注
-	CreatedAt string // 创建日期
-	UpdatedAt string // 修改日期
+	DictId    string // dictionary primary key
+	DictName  string // dictionary name
+	DictType  string // dictionary type
+	Status    string // status (0Normal 1Disabled)
+	CreateBy  string // creator
+	UpdateBy  string // updater
+	Remark    string // remark
+	CreatedAt string // creation date
+	UpdatedAt string // modification date
 }
 
 // sysDictTypeColumns holds the columns for table sys_dict_type.

@@ -29,10 +29,11 @@ type sysMonitorController struct {
 }
 
 func (c *sysMonitorController) List(ctx context.Context, req *system.MonitorSearchReq) (res *system.MonitorSearchRes, err error) {
-	cpuNum := runtime.NumCPU() //核心数
-	var cpuUsed float64 = 0    //用户使用率
-	var cpuAvg5 float64 = 0    //CPU负载5
-	var cpuAvg15 float64 = 0   //当前空闲率
+	cpuNum := runtime.NumCPU() //Num of cores
+	var cpuUsed float64 = 0    //User usage
+	var cpuAvg5 float64 = 0    //CPUload5
+	var cpuAvg15 float64 = 0   //Current idle rate
+
 
 	cpuInfo, err := cpu.Percent(time.Duration(time.Second), false)
 	if err == nil {
@@ -45,10 +46,10 @@ func (c *sysMonitorController) List(ctx context.Context, req *system.MonitorSear
 		cpuAvg15, _ = strconv.ParseFloat(fmt.Sprintf("%.2f", loadInfo.Load5), 64)
 	}
 
-	var memTotal uint64 = 0  //总内存
-	var memUsed uint64 = 0   //总内存  := 0 //已用内存
-	var memFree uint64 = 0   //剩余内存
-	var memUsage float64 = 0 //使用率
+	var memTotal uint64 = 0  //Total memory
+	var memUsed uint64 = 0   //Total memory := 0 //Used memory
+	var memFree uint64 = 0   //Rest in memory
+	var memUsage float64 = 0 //Usage
 
 	v, err := mem.VirtualMemory()
 	if err == nil {
@@ -58,10 +59,10 @@ func (c *sysMonitorController) List(ctx context.Context, req *system.MonitorSear
 		memUsage, _ = strconv.ParseFloat(fmt.Sprintf("%.2f", v.UsedPercent), 64)
 	}
 
-	var goTotal uint64 = 0  //go分配的总内存数
-	var goUsed uint64 = 0   //go使用的内存数
-	var goFree uint64 = 0   //go剩余的内存数
-	var goUsage float64 = 0 //使用率
+	var goTotal uint64 = 0  //Total memory allocated by Go
+	var goUsed uint64 = 0   //Memory used by Go
+	var goFree uint64 = 0   //Remaining memory in Go
+	var goUsage float64 = 0 //Usage percentage
 
 	p, err := process.NewProcess(int32(os.Getpid()))
 	if err == nil {
@@ -72,15 +73,16 @@ func (c *sysMonitorController) List(ctx context.Context, req *system.MonitorSear
 		}
 	}
 
-	sysComputerIp := "" //服务器IP
+	sysComputerIp := "" //ServerIP
 	ip, err := libUtils.GetLocalIP()
 	if err == nil {
 		sysComputerIp = ip
 	}
 
-	sysComputerName := "" //服务器名称
-	sysOsName := ""       //操作系统
-	sysOsArch := ""       //系统架构
+	sysComputerName := "" //Server name
+	sysOsName := ""       //Operating system
+	sysOsArch := ""       //System architecture
+
 
 	sysInfo, err := host.Info()
 
@@ -90,14 +92,14 @@ func (c *sysMonitorController) List(ctx context.Context, req *system.MonitorSear
 		sysOsArch = sysInfo.KernelArch
 	}
 
-	goName := "GoLang"             //语言环境
-	goVersion := runtime.Version() //版本
+	goName := "GoLang"             //Language environment
+	goVersion := runtime.Version() //Version
 	gtime.Date()
 	goStartTime := c.startTime //启动时间
 
-	goRunTime := gtime.Now().Timestamp() - c.startTime.Timestamp() //运行时长（秒）
-	goHome := runtime.GOROOT()                                     //安装路径
-	goUserDir := ""                                                //项目路径
+	goRunTime := gtime.Now().Timestamp() - c.startTime.Timestamp() //Runtime duration (seconds)
+	goHome := runtime.GOROOT()                                     //Installation path
+	goUserDir := ""                                                //Project path
 
 	curDir, err := os.Getwd()
 
@@ -105,9 +107,9 @@ func (c *sysMonitorController) List(ctx context.Context, req *system.MonitorSear
 		goUserDir = curDir
 	}
 
-	//服务器磁盘信息
+	//Server disk information
 	diskList := make([]disk.UsageStat, 0)
-	diskInfo, err := disk.Partitions(true) //所有分区
+	diskInfo, err := disk.Partitions(true) //All partitions
 	if err == nil {
 		for _, p := range diskInfo {
 			diskDetail, err := disk.Usage(p.Mountpoint)
